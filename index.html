@@ -21,7 +21,7 @@ body {
 
 .page {
   min-height: 100vh;
-  padding: 35px 20px 100px;
+  padding: 35px 20px 90px;
   display: none;
   flex-direction: column;
   align-items: center;
@@ -43,7 +43,10 @@ h2 {
   font-weight: normal;
 }
 
-p { font-size: 20px; line-height: 1.5; }
+p {
+  font-size: 20px;
+  line-height: 1.5;
+}
 
 .card {
   width: min(94vw, 440px);
@@ -51,6 +54,7 @@ p { font-size: 20px; line-height: 1.5; }
   border: 1px solid #c8a66c;
   border-radius: 15px;
   background: #174936;
+  box-shadow: 0 0 25px #071d15;
 }
 
 button {
@@ -62,6 +66,11 @@ button {
   border-radius: 30px;
   padding: 12px 22px;
   margin: 8px;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.97);
 }
 
 .envelope {
@@ -87,33 +96,19 @@ button {
   cursor: pointer;
 }
 
-.small { font-size: 15px; }
+.small {
+  font-size: 15px;
+  color: #dfcba9;
+}
 
 #musicButton {
   position: fixed;
   bottom: 15px;
   right: 15px;
-  z-index: 10;
-  font-size: 15px;
-}
-
-#musicPlayer {
-  position: fixed;
-  bottom: 65px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 90%;
-  max-width: 350px;
-  z-index: 20;
-  background: #174936;
-  padding: 8px;
-  border-radius: 12px;
-}
-
-#musicPlayer iframe {
-  width: 100%;
-  height: 80px;
-  border: 0;
+  z-index: 100;
+  font-size: 14px;
+  padding: 9px 15px;
+  background: #8f2634;
 }
 
 a { color: #e6c78f; }
@@ -128,13 +123,18 @@ a { color: #e6c78f; }
 
 <body>
 
+<!-- ENVELOPE -->
 <section class="page" id="cover">
   <h1>Merry Christmas</h1>
   <p class="small">A little Christmas surprise awaits...</p>
 
   <div class="envelope">
     <img src="envelope.jpg" alt="Christmas envelope">
-    <button class="seal" type="button" onclick="openInvitation()">
+
+    <button
+      class="seal"
+      type="button"
+      onclick="openInvitation()">
       Tap to<br>open ❤️
     </button>
   </div>
@@ -142,65 +142,95 @@ a { color: #e6c78f; }
   <p class="small">Tap the seal to open your invitation</p>
 </section>
 
+<!-- MAIN INVITATION -->
 <section class="page" id="invite">
   <div class="card">
     <h1>You're Invited</h1>
     <h2>Christmas Celebration</h2>
-    <p>Join us for a night full of Christmas cheer, good food, music, and memories.</p>
-    <h2 style="font-family:'Great Vibes';font-size:32px;">We'd love to see you there!</h2>
+
+    <p>
+      Join us for a night full of Christmas cheer,
+      good food, music, and memories.
+    </p>
+
+    <h2 style="font-family:'Great Vibes';font-size:32px;">
+      We'd love to see you there!
+    </h2>
+
     <button onclick="showPage('when')">When?</button>
     <button onclick="showPage('where')">Where?</button>
     <button onclick="showPage('rsvp')">RSVP</button>
   </div>
 </section>
 
+<!-- DATE -->
 <section class="page" id="when">
   <div class="card">
     <h1>Save the Date</h1>
     <h2>December 24, 2026</h2>
     <p>Christmas Eve</p>
     <p>7:00 PM – 5:00 AM</p>
+
     <button onclick="showPage('invite')">Go Back</button>
   </div>
 </section>
 
+<!-- LOCATION -->
 <section class="page" id="where">
   <div class="card">
     <h1>Find Us</h1>
+
     <p>
       32634 Timber Point Dr<br>
       Brookshire, TX 77423<br>
       United States
     </p>
+
     <p>
-      <a href="https://www.google.com/maps/search/?api=1&query=32634+Timber+Point+Dr%2C+Brookshire+TX+77423" target="_blank">
+      <a
+        href="https://www.google.com/maps/search/?api=1&query=32634+Timber+Point+Dr%2C+Brookshire+TX+77423"
+        target="_blank">
         Open in Google Maps
       </a>
     </p>
+
     <button onclick="showPage('invite')">Go Back</button>
   </div>
 </section>
 
+<!-- RSVP -->
 <section class="page" id="rsvp">
   <div class="card">
     <h1>Will You Be There?</h1>
-    <p>Please let us know if you can make it!</p>
-    <button onclick="respond('yes')">Yes, I'll be there! ❤️</button>
-    <button onclick="respond('no')">Sorry, I can't make it</button>
+    <h2>Please let us know!</h2>
+
+    <p>Can you make it to our Christmas celebration?</p>
+
+    <button onclick="respond('yes')">
+      Yes, I'll be there! ❤️
+    </button>
+
+    <button onclick="respond('no')">
+      Sorry, I can't make it
+    </button>
+
     <p id="response" class="confirmation"></p>
+
     <button onclick="showPage('invite')">Go Back</button>
   </div>
 </section>
-<script>
-function playMusic() {
-  window.open(
-    "https://youtu.be/7BjcG2j3JO0",
-    "_blank"
-  );
-}
-<div id="musicPlayer" style="display:none;"></div>
 
+<!-- MUSIC BUTTON -->
+<button
+  id="musicButton"
+  type="button"
+  onclick="playMusic()">
+  ♫ Christmas Music
+</button>
+
+<!-- JAVASCRIPT -->
 <script>
+
 function openInvitation() {
   showPage('invite');
 }
@@ -225,29 +255,13 @@ function respond(answer) {
   }
 }
 
-let playerOpen = false;
-
-function toggleMusic() {
-  const player = document.getElementById('musicPlayer');
-  const button = document.getElementById('musicButton');
-
-  if (!playerOpen) {
-    player.style.display = 'block';
-
-    player.innerHTML =
-      '<iframe src="https://www.youtube-nocookie.com/embed/7BjcG2j3JO0?playsinline=1" ' +
-      'title="Christmas music" allow="encrypted-media; picture-in-picture" ' +
-      'allowfullscreen></iframe>';
-
-    button.textContent = '♫ Close Music';
-    playerOpen = true;
-  } else {
-    player.innerHTML = '';
-    player.style.display = 'none';
-    button.textContent = '♫ Christmas Music';
-    playerOpen = false;
-  }
+function playMusic() {
+  window.open(
+    'https://youtu.be/7BjcG2j3JO0',
+    '_blank'
+  );
 }
+
 </script>
 
 </body>
