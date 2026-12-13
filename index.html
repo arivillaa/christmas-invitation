@@ -1,33 +1,197 @@
-<script>
-let songStarted = false;
 
-function show(id) {
-  document.querySelectorAll('.screen').forEach(screen => {
-    screen.classList.remove('active');
-  });
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas ❤️</title>
 
-  document.getElementById(id).classList.add('active');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: #123b2c;
+  color: #f8e9d5;
+  text-align: center;
 }
 
+.page {
+  min-height: 100vh;
+  padding: 35px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+h1 {
+  color: #a92f38;
+  font-size: 38px;
+  margin-bottom: 8px;
+}
+
+h2 {
+  color: #d9b875;
+}
+
+p {
+  line-height: 1.7;
+  font-size: 18px;
+}
+
+button {
+  border: 1px solid #d9b875;
+  background: #8f202d;
+  color: white;
+  padding: 13px 25px;
+  margin: 10px;
+  border-radius: 25px;
+  font-family: Georgia, serif;
+  font-size: 17px;
+}
+
+button:active { transform: scale(.97); }
+
+#invite, #when, #where { display: none; }
+
+.envelope {
+  width: min(90vw, 420px);
+  position: relative;
+}
+
+.envelope img {
+  width: 100%;
+  display: block;
+  border-radius: 10px;
+}
+
+.seal {
+  position: absolute;
+  left: 50%;
+  top: 69%;
+  transform: translate(-50%, -50%);
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  border: 2px solid #e1c58d;
+  background: #8f202d;
+  color: #f8e9d5;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.small {
+  font-size: 13px;
+  color: #e2d1b8;
+}
+
+.card {
+  width: min(92vw, 440px);
+  padding: 28px 20px;
+  border: 1px solid #d9b875;
+  border-radius: 15px;
+  background: #174735;
+  box-shadow: 0 0 25px #081f18;
+}
+
+a { color: #e8c98c; }
+</style>
+</head>
+
+<body>
+
+<!-- ENVELOPE PAGE -->
+<section class="page" id="cover">
+  <h1>Merry Christmas</h1>
+  <p class="small">A little Christmas surprise for you</p>
+
+  <div class="envelope">
+    <img src="envelope.jpg" alt="Christmas envelope">
+    <button class="seal" onclick="openInvitation()">
+      TAP TO<br>OPEN
+    </button>
+  </div>
+
+  <p class="small">Tap the seal to open your invitation ❤️</p>
+</section>
+
+<!-- MAIN INVITATION -->
+<section class="page" id="invite">
+  <div class="card">
+    <h1>You're Invited!</h1>
+    <h2>Christmas Celebration</h2>
+    <p>
+      The most wonderful time of the year is here!
+      Come celebrate Christmas with us.
+    </p>
+    <p>Good food, music, and Christmas memories await!</p>
+
+    <button onclick="showPage('when')">When?</button>
+    <button onclick="showPage('where')">Where?</button>
+  </div>
+</section>
+
+<!-- DATE PAGE -->
+<section class="page" id="when">
+  <div class="card">
+    <h1>When?</h1>
+    <h2>December 24, 2026</h2>
+    <p>Christmas Eve</p>
+    <p>7:00 PM – 5:00 AM</p>
+
+    <button onclick="showPage('invite')">Go Back</button>
+  </div>
+</section>
+
+<!-- LOCATION PAGE -->
+<section class="page" id="where">
+  <div class="card">
+    <h1>Where?</h1>
+    <h2>Our Christmas Celebration</h2>
+
+    <p>
+      32634 Timber Point Dr<br>
+      Brookshire, TX 77423<br>
+      United States
+    </p>
+
+    <p>
+      <a
+        href="https://www.google.com/maps/search/?api=1&query=32634+Timber+Point+Dr%2C+Brookshire%2C+TX+77423"
+        target="_blank">
+        Open in Google Maps
+      </a>
+    </p>
+
+    <button onclick="showPage('invite')">Go Back</button>
+  </div>
+</section>
+
+<!-- MUSIC -->
+<div id="music"></div>
+
+<script>
 function openInvitation() {
-  show('invite');
+  document.getElementById("cover").style.display = "none";
+  document.getElementById("invite").style.display = "flex";
 
-  if (!songStarted) {
-    const player = document.getElementById('backgroundSong');
+  document.getElementById("music").innerHTML =
+    '<iframe width="1" height="1" ' +
+    'src="https://www.youtube.com/embed/7BjcG2j3JO0?autoplay=1&loop=1&playlist=7BjcG2j3JO0" ' +
+    'title="Christmas music" allow="autoplay; encrypted-media" ' +
+    'style="position:fixed;left:-10px;bottom:0;border:0;" ' +
+    '></iframe>';
+}
 
-    player.src =
-      'https://www.youtube.com/embed/7BjcG2j3JO0?autoplay=1&playsinline=1';
-
-    songStarted = true;
-  }
+function showPage(pageId) {
+  document.getElementById("invite").style.display = "none";
+  document.getElementById("when").style.display = "none";
+  document.getElementById("where").style.display = "none";
+  document.getElementById(pageId).style.display = "flex";
 }
 </script>
 
-<iframe
-  id="backgroundSong"
-  width="1"
-  height="1"
-  style="position:fixed; opacity:0; pointer-events:none;"
-  allow="autoplay; encrypted-media">
-</iframe>
+</body>
+</html>
