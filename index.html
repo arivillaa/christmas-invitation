@@ -1,4 +1,222 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #102b20;
+  color: #f8edda;
+  font-family: 'Playfair Display', serif;
+  text-align: center;
+}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 35px 20px 130px;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.page.active { display: flex; }
+
+h1 {
+  color: #d9b46b;
+  font-family: 'Great Vibes', cursive;
+  font-size: 48px;
+  font-weight: normal;
+}
+
+h2 { color: #d9b46b; }
+
+p {
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+.content {
+  width: 100%;
+  max-width: 480px;
+  padding: 30px 22px;
+  border: 2px solid #c9a45b;
+  border-radius: 20px;
+  background: #173b2c;
+  box-shadow: 0 8px 30px #07180f;
+}
+
+button {
+  border: none;
+  border-radius: 25px;
+  padding: 13px 24px;
+  margin: 8px;
+  background: #8b2335;
+  color: white;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover { background: #a83245; }
+
+.envelope {
+  width: 100%;
+  max-width: 330px;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 8px 25px #07180f;
+}
+
+.tap {
+  color: #e3c98d;
+  font-size: 14px;
+  margin-top: 18px;
+}
+
+.letter {
+  text-align: left;
+  line-height: 2;
+  background: #f8edda;
+  color: #542c27;
+  padding: 25px;
+  border-radius: 12px;
+}
+
+.details {
+  border-top: 1px solid #c9a45b;
+  border-bottom: 1px solid #c9a45b;
+  padding: 18px 5px;
+  margin: 20px 0;
+}
+
+.small {
+  font-size: 13px;
+  color: #d9c69b;
+}
+
+.music {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #102b20;
+  border-top: 2px solid #c9a45b;
+  padding: 12px;
+  z-index: 10;
+}
+
+.music button {
+  background: #8b2335;
+}
+
+#youtubePlayer {
+  width: 200px;
+  height: 200px;
+  margin: 10px auto;
+}
+
+@media(max-width: 420px) {
+  h1 { font-size: 40px; }
+  .content { padding: 23px 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ENVELOPE COVER -->
+<section class="page active" id="cover">
+  <div class="content">
+    <h1>Merry Christmas</h1>
+    <p>A little Christmas surprise awaits you...</p>
+
+    <img
+      src="envelope.jpg"
+      class="envelope"
+      alt="Christmas envelope"
+      onclick="openInvitation()"
+    >
+
+    <p class="tap">♡ Tap the envelope to open ♡</p>
+  </div>
+</section>
+
+<!-- INVITATION -->
+<section class="page" id="invite">
+  <div class="content">
+    <h1>You're Invited!</h1>
+
+    <p>
+      With love and Christmas cheer,
+      we'd love for you to join us
+      for a special Christmas celebration!
+    </p>
+
+    <div class="details">
+      <h2>🎄 Christmas Celebration 🎄</h2>
+
+      <p><strong>Date:</strong> Add your date</p>
+      <p><strong>Time:</strong> Add your time</p>
+      <p><strong>Location:</strong> Add your address</p>
+    </div>
+
+    <p>
+      Good food, laughter, music,
+      and memories to make together.
+    </p>
+
+    <p>We hope to see you there! ❤️</p>
+
+    <button onclick="showPage('rsvp')">
+      RSVP ❤️
+    </button>
+  </div>
+</section>
+
+<!-- RSVP -->
+<section class="page" id="rsvp">
+  <div class="content">
+    <h1>Will you be there?</h1>
+    <p>Let us know if you can make it!</p>
+
+    <button onclick="rsvpAnswer('yes')">
+      Yes, I'll be there! ❤️
+    </button>
+
+    <button onclick="rsvpAnswer('no')">
+      Sorry, I can't make it
+    </button>
+
+    <p id="rsvpMessage"></p>
+
+    <button onclick="showPage('invite')">
+      Back to invitation
+    </button>
+  </div>
+</section>
+
+<!-- MUSIC PLAYER -->
+<div class="music" id="musicDock">
+  <p>🎄 Our Christmas Song 🎄</p>
+
+  <button id="musicButton" onclick="toggleMusic()">
+    ♫ Loading song...
+  </button>
+
+  <div id="youtubePlayer"></div>
+  <p class="small">Music plays here inside the invitation ❤️</p>
+</div>
+
 <script>
 let player;
 let playerReady = false;
@@ -6,30 +224,52 @@ let musicPlaying = false;
 
 function showPage(id) {
   document.querySelectorAll(".page").forEach(page => {
-    page.style.display = "none";
+    page.classList.remove("active");
   });
 
-  document.getElementById(id).style.display = "flex";
+  document.getElementById(id).classList.add("active");
+
+  document.getElementById("musicDock").style.display =
+    id === "cover" ? "none" : "block";
+
+  window.scrollTo(0, 0);
 }
 
 function openInvitation() {
   showPage("invite");
 }
 
+function rsvpAnswer(answer) {
+  const message = document.getElementById("rsvpMessage");
+
+  if (answer === "yes") {
+    message.textContent = "Yay! We can't wait to see you! ❤️";
+  } else {
+    message.textContent = "We'll miss you! Merry Christmas ❤️";
+  }
+}
+
+/* LOAD YOUTUBE PLAYER */
+
 function onYouTubeIframeAPIReady() {
   player = new YT.Player("youtubePlayer", {
     width: "200",
-    height: "120",
+    height: "200",
     videoId: "7BjcG2j3JO0",
+
     playerVars: {
       playsinline: 1,
-      controls: 1,
+      controls: 0,
       rel: 0
     },
+
     events: {
       onReady: function() {
         playerReady = true;
+        document.getElementById("musicButton").textContent =
+          "♫ Play Christmas Music";
       },
+
       onStateChange: function(event) {
         const button = document.getElementById("musicButton");
 
@@ -54,7 +294,7 @@ function toggleMusic() {
   const button = document.getElementById("musicButton");
 
   if (!playerReady) {
-    button.textContent = "Loading song...";
+    button.textContent = "Please wait...";
     return;
   }
 
@@ -65,7 +305,13 @@ function toggleMusic() {
   }
 }
 
+/* LOAD YOUTUBE API */
+
 const tag = document.createElement("script");
 tag.src = "https://www.youtube.com/iframe_api";
 document.head.appendChild(tag);
+
 </script>
+
+</body>
+</html>
