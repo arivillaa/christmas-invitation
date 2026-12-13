@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Merry Christmas ❤️</title>
+<title>Merry Christmas 🎄</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display&display=swap" rel="stylesheet">
 
@@ -22,7 +22,7 @@ body {
 .page {
   display: none;
   min-height: 100vh;
-  padding: 35px 20px 110px;
+  padding: 35px 20px 145px;
   justify-content: center;
   align-items: center;
   flex-direction: column;
@@ -33,7 +33,7 @@ body {
 h1 {
   color: #d9b46b;
   font-family: 'Great Vibes', cursive;
-  font-size: 48px;
+  font-size: 46px;
   font-weight: normal;
 }
 
@@ -47,7 +47,7 @@ p {
 .content {
   width: 100%;
   max-width: 480px;
-  padding: 30px 22px;
+  padding: 28px 22px;
   border: 2px solid #c9a45b;
   border-radius: 20px;
   background: #173b2c;
@@ -57,7 +57,7 @@ p {
 button {
   border: none;
   border-radius: 25px;
-  padding: 13px 24px;
+  padding: 13px 22px;
   margin: 8px;
   background: #8b2335;
   color: white;
@@ -79,41 +79,47 @@ button:hover { background: #a83245; }
 .tap {
   color: #e3c98d;
   font-size: 14px;
-  margin-top: 18px;
 }
 
 .details {
-  border-top: 1px solid #c9a45b;
-  border-bottom: 1px solid #c9a45b;
-  padding: 18px 5px;
-  margin: 20px 0;
+  display: none;
+  border: 1px solid #c9a45b;
+  border-radius: 15px;
+  padding: 15px;
+  margin: 18px 0;
+  background: #102b20;
 }
+
+.details.show { display: block; }
 
 .small {
   font-size: 13px;
   color: #d9c69b;
 }
 
-/* MUSIC BUTTON */
+.answer {
+  display: block;
+  width: 90%;
+  margin: 12px auto;
+}
+
 .music {
-  display: none;
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
   background: #102b20;
   border-top: 2px solid #c9a45b;
-  padding: 10px;
+  padding: 8px;
   z-index: 10;
 }
 
 .music p {
-  margin: 3px;
   color: #d9b46b;
   font-size: 13px;
+  margin: 3px;
 }
 
-/* HIDDEN YOUTUBE PLAYER */
 #youtubePlayer {
   position: fixed;
   width: 1px;
@@ -126,7 +132,7 @@ button:hover { background: #a83245; }
 }
 
 @media(max-width: 420px) {
-  h1 { font-size: 40px; }
+  h1 { font-size: 39px; }
   .content { padding: 23px 16px; }
 }
 </style>
@@ -140,12 +146,10 @@ button:hover { background: #a83245; }
     <h1>Merry Christmas</h1>
     <p>A little Christmas surprise awaits you...</p>
 
-    <img
-      src="envelope.jpg"
-      class="envelope"
-      alt="Christmas envelope"
-      onclick="openInvitation()"
-    >
+    <img src="envelope.jpg"
+         class="envelope"
+         alt="Christmas envelope"
+         onclick="showPage('invite')">
 
     <p class="tap">♡ Tap the envelope to open ♡</p>
   </div>
@@ -162,14 +166,17 @@ button:hover { background: #a83245; }
       for a special Christmas celebration!
     </p>
 
-    <div class="details">
-      <h2>🎄 Christmas Celebration 🎄</h2>
+    <div style="font-size:35px">🎄 ✨ 🎁</div>
 
-      <p><strong>Date:</strong><br>December 24, 2026</p>
+    <button onclick="toggleDetails()">
+      📍 Where & When?
+    </button>
 
-      <p><strong>Time:</strong><br>7:00 PM – 5:00 AM</p>
-
-      <p><strong>Location:</strong><br>
+    <div class="details" id="details">
+      <h2>Christmas Celebration</h2>
+      <p><strong>Date</strong><br>December 24, 2026</p>
+      <p><strong>Time</strong><br>7:00 PM – 5:00 AM</p>
+      <p><strong>Location</strong><br>
       32634 Timber Point Dr<br>
       Brookshire, TX 77423</p>
     </div>
@@ -179,7 +186,9 @@ button:hover { background: #a83245; }
       and memories to make together.
     </p>
 
-    <p>We hope to see you there! ❤️</p>
+    <button onclick="showPage('quiz')">
+      🎀 Christmas Questions
+    </button>
 
     <button onclick="showPage('rsvp')">
       RSVP ❤️
@@ -187,10 +196,32 @@ button:hover { background: #a83245; }
   </div>
 </section>
 
+<!-- CHRISTMAS QUESTIONS -->
+<section class="page" id="quiz">
+  <div class="content">
+    <h1>A Little Christmas Quiz 🎄</h1>
+    <p id="questionNumber" class="small">Question 1 of 5</p>
+
+    <h2 id="questionText">Do you like Christmas?</h2>
+
+    <div id="answers"></div>
+
+    <p id="answerMessage" class="small"></p>
+
+    <button id="nextQuestion" onclick="nextQuestion()" style="display:none">
+      Next Question ♡
+    </button>
+
+    <button onclick="showPage('invite')">
+      Back to invitation
+    </button>
+  </div>
+</section>
+
 <!-- RSVP -->
 <section class="page" id="rsvp">
   <div class="content">
-    <h1>Will you be there?</h1>
+    <h1>Will You Be There?</h1>
     <p>Let us know if you can make it!</p>
 
     <button onclick="rsvpAnswer('yes')">
@@ -209,7 +240,7 @@ button:hover { background: #a83245; }
   </div>
 </section>
 
-<!-- MUSIC -->
+<!-- MUSIC BUTTON -->
 <div class="music" id="musicDock">
   <p>🎄 Our Christmas Song 🎄</p>
 
@@ -221,9 +252,8 @@ button:hover { background: #a83245; }
 </div>
 
 <script>
-let player;
-let playerReady = false;
-let musicPlaying = false;
+
+/* PAGE NAVIGATION */
 
 function showPage(id) {
   document.querySelectorAll(".page").forEach(page => {
@@ -232,15 +262,104 @@ function showPage(id) {
 
   document.getElementById(id).classList.add("active");
 
-  document.getElementById("musicDock").style.display =
-    id === "cover" ? "none" : "block";
-
   window.scrollTo(0, 0);
 }
 
-function openInvitation() {
-  showPage("invite");
+/* WHERE AND WHEN */
+
+function toggleDetails() {
+  document.getElementById("details").classList.toggle("show");
 }
+
+/* CHRISTMAS QUIZ */
+
+const questions = [
+  {
+    question: "Do you like Christmas?",
+    answers: ["Of course! 🎄", "It's my favorite! ❤️", "Not really 😂"]
+  },
+  {
+    question: "What's your favorite thing about Christmas?",
+    answers: ["Getting presents 🎁", "Spending time with family ❤️", "Christmas decorations ✨", "The food 🍪"]
+  },
+  {
+    question: "What's your favorite Christmas drink?",
+    answers: ["Hot chocolate ☕", "Apple cider 🍎", "Peppermint drink 🍬", "Something else"]
+  },
+  {
+    question: "What's your favorite Christmas movie?",
+    answers: ["Home Alone", "The Grinch", "Elf", "Another movie"]
+  },
+  {
+    question: "What's one thing you want for Christmas?",
+    answers: ["A surprise 🎁", "Something special ❤️", "A lot of food 😂", "Just good memories"]
+  }
+];
+
+let currentQuestion = 0;
+
+function loadQuestion() {
+  const q = questions[currentQuestion];
+
+  document.getElementById("questionNumber").textContent =
+    "Question " + (currentQuestion + 1) + " of " + questions.length;
+
+  document.getElementById("questionText").textContent = q.question;
+
+  document.getElementById("answerMessage").textContent = "";
+
+  document.getElementById("nextQuestion").style.display = "none";
+
+  const answerArea = document.getElementById("answers");
+  answerArea.innerHTML = "";
+
+  q.answers.forEach(answer => {
+    const button = document.createElement("button");
+    button.textContent = answer;
+    button.className = "answer";
+
+    button.onclick = function() {
+      answerArea.querySelectorAll("button").forEach(b => {
+        b.disabled = true;
+        b.style.opacity = "0.6";
+      });
+
+      button.style.opacity = "1";
+
+      document.getElementById("answerMessage").textContent =
+        "Cute answer! ❤️";
+
+      document.getElementById("nextQuestion").style.display = "inline-block";
+    };
+
+    answerArea.appendChild(button);
+  });
+}
+
+function nextQuestion() {
+  currentQuestion++;
+
+  if (currentQuestion >= questions.length) {
+    document.getElementById("questionText").textContent =
+      "That's the end of the quiz! 🎄";
+
+    document.getElementById("questionNumber").textContent =
+      "You finished all 5 questions!";
+
+    document.getElementById("answers").innerHTML = "";
+
+    document.getElementById("answerMessage").textContent =
+      "Hope you have a wonderful Christmas! ❤️";
+
+    document.getElementById("nextQuestion").style.display = "none";
+
+    return;
+  }
+
+  loadQuestion();
+}
+
+/* RSVP */
 
 function rsvpAnswer(answer) {
   const message = document.getElementById("rsvpMessage");
@@ -254,12 +373,16 @@ function rsvpAnswer(answer) {
   }
 }
 
-/* YOUTUBE PLAYER */
+/* YOUTUBE MUSIC PLAYER */
+
+let player;
+let playerReady = false;
+let musicPlaying = false;
 
 function onYouTubeIframeAPIReady() {
   player = new YT.Player("youtubePlayer", {
-    width: "200",
-    height: "120",
+    width: "1",
+    height: "1",
     videoId: "7BjcG2j3JO0",
 
     playerVars: {
@@ -271,14 +394,12 @@ function onYouTubeIframeAPIReady() {
     events: {
       onReady: function() {
         playerReady = true;
-
         document.getElementById("musicButton").textContent =
           "♫ Play Christmas Music";
       },
 
       onStateChange: function(event) {
-        const button =
-          document.getElementById("musicButton");
+        const button = document.getElementById("musicButton");
 
         if (event.data === YT.PlayerState.PLAYING) {
           musicPlaying = true;
@@ -298,8 +419,7 @@ function onYouTubeIframeAPIReady() {
 }
 
 function toggleMusic() {
-  const button =
-    document.getElementById("musicButton");
+  const button = document.getElementById("musicButton");
 
   if (!playerReady) {
     button.textContent = "Loading song...";
@@ -319,8 +439,11 @@ const tag = document.createElement("script");
 tag.src = "https://www.youtube.com/iframe_api";
 document.head.appendChild(tag);
 
+/* START QUIZ */
+
+loadQuestion();
+
 </script>
 
 </body>
 </html>
-
