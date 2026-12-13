@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Christmas Invitation ❤️</title>
+<title>Merry Christmas ❤️</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
 
@@ -21,34 +21,29 @@ body {
 
 .page {
   min-height: 100vh;
-  padding: 35px 20px 90px;
-  display: flex;
+  padding: 35px 20px 100px;
+  display: none;
   flex-direction: column;
   align-items: center;
   justify-content: center;
 }
 
-h1, .script {
-  font-family: 'Great Vibes', cursive;
-  font-weight: normal;
-}
+#cover { display: flex; }
 
 h1 {
-  color: #c64b54;
+  color: #d45b62;
+  font-family: 'Great Vibes', cursive;
   font-size: 54px;
-  margin: 8px 0;
+  font-weight: normal;
+  margin: 10px;
 }
 
 h2 {
   color: #dfc18a;
   font-weight: normal;
-  font-size: 25px;
 }
 
-p {
-  font-size: 20px;
-  line-height: 1.5;
-}
+p { font-size: 20px; line-height: 1.5; }
 
 .card {
   width: min(94vw, 440px);
@@ -56,7 +51,6 @@ p {
   border: 1px solid #c8a66c;
   border-radius: 15px;
   background: #174936;
-  box-shadow: 0 0 25px #071d15;
 }
 
 button {
@@ -66,15 +60,8 @@ button {
   color: white;
   border: 1px solid #d7b77c;
   border-radius: 30px;
-  padding: 12px 24px;
+  padding: 12px 22px;
   margin: 8px;
-  cursor: pointer;
-}
-
-button:active { transform: scale(.97); }
-
-#invite, #when, #where, #rsvp {
-  display: none;
 }
 
 .envelope {
@@ -93,28 +80,40 @@ button:active { transform: scale(.97); }
   left: 50%;
   top: 69%;
   transform: translate(-50%, -50%);
-  width: 85px;
-  height: 85px;
+  width: 90px;
+  height: 90px;
   border-radius: 50%;
-  padding: 8px;
-  background: #922b38;
-  color: #f8e9d5;
+  z-index: 2;
+  cursor: pointer;
 }
 
-.small {
-  font-size: 15px;
-  color: #dfcba9;
-}
+.small { font-size: 15px; }
 
 #musicButton {
   position: fixed;
-  bottom: 18px;
-  right: 18px;
+  bottom: 15px;
+  right: 15px;
   z-index: 10;
-  padding: 10px 16px;
   font-size: 15px;
-  background: #8f2634;
-  box-shadow: 0 3px 12px #071d15;
+}
+
+#musicPlayer {
+  position: fixed;
+  bottom: 65px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 350px;
+  z-index: 20;
+  background: #174936;
+  padding: 8px;
+  border-radius: 12px;
+}
+
+#musicPlayer iframe {
+  width: 100%;
+  height: 80px;
+  border: 0;
 }
 
 a { color: #e6c78f; }
@@ -122,21 +121,20 @@ a { color: #e6c78f; }
 .confirmation {
   color: #e6c78f;
   font-family: 'Great Vibes', cursive;
-  font-size: 34px;
+  font-size: 32px;
 }
 </style>
 </head>
 
 <body>
 
-<!-- ENVELOPE -->
 <section class="page" id="cover">
   <h1>Merry Christmas</h1>
   <p class="small">A little Christmas surprise awaits...</p>
 
   <div class="envelope">
     <img src="envelope.jpg" alt="Christmas envelope">
-    <button class="seal" onclick="openInvitation()">
+    <button class="seal" type="button" onclick="openInvitation()">
       Tap to<br>open ❤️
     </button>
   </div>
@@ -144,29 +142,18 @@ a { color: #e6c78f; }
   <p class="small">Tap the seal to open your invitation</p>
 </section>
 
-<!-- INVITATION -->
 <section class="page" id="invite">
   <div class="card">
     <h1>You're Invited</h1>
     <h2>Christmas Celebration</h2>
-
-    <p>
-      It's the most wonderful time of the year!
-      Join us for a night full of Christmas cheer,
-      good food, music, and memories.
-    </p>
-
-    <p class="script" style="font-size:32px;color:#dfc18a">
-      We'd love to see you there!
-    </p>
-
+    <p>Join us for a night full of Christmas cheer, good food, music, and memories.</p>
+    <h2 style="font-family:'Great Vibes';font-size:32px;">We'd love to see you there!</h2>
     <button onclick="showPage('when')">When?</button>
     <button onclick="showPage('where')">Where?</button>
     <button onclick="showPage('rsvp')">RSVP</button>
   </div>
 </section>
 
-<!-- DATE -->
 <section class="page" id="when">
   <div class="card">
     <h1>Save the Date</h1>
@@ -177,85 +164,83 @@ a { color: #e6c78f; }
   </div>
 </section>
 
-<!-- LOCATION -->
 <section class="page" id="where">
   <div class="card">
     <h1>Find Us</h1>
-    <h2>Christmas Celebration</h2>
-
     <p>
       32634 Timber Point Dr<br>
       Brookshire, TX 77423<br>
       United States
     </p>
-
     <p>
-      <a href="https://www.google.com/maps/search/?api=1&query=32634+Timber+Point+Dr%2C+Brookshire%2C+TX+77423"
-         target="_blank">
+      <a href="https://www.google.com/maps/search/?api=1&query=32634+Timber+Point+Dr%2C+Brookshire+TX+77423" target="_blank">
         Open in Google Maps
       </a>
     </p>
-
     <button onclick="showPage('invite')">Go Back</button>
   </div>
 </section>
 
-<!-- RSVP -->
 <section class="page" id="rsvp">
   <div class="card">
     <h1>Will You Be There?</h1>
-    <h2>Please let us know!</h2>
-
-    <p>Can you make it to our Christmas celebration?</p>
-
-    <button onclick="respond('yes')">
-      Yes, I'll be there! ❤️
-    </button>
-
-    <button onclick="respond('no')">
-      Sorry, I can't make it
-    </button>
-
+    <p>Please let us know if you can make it!</p>
+    <button onclick="respond('yes')">Yes, I'll be there! ❤️</button>
+    <button onclick="respond('no')">Sorry, I can't make it</button>
     <p id="response" class="confirmation"></p>
-
     <button onclick="showPage('invite')">Go Back</button>
   </div>
 </section>
 
-<!-- MUSIC BUTTON -->
-<button id="musicButton" onclick="toggleMusic()">
-  ♫ Play Christmas Song
-</button>
-
-<div id="musicPlayer" style="display:none; position:fixed; bottom:65px; left:50%; transform:translateX(-50%); width:90%; max-width:350px; z-index:20;">
-</div>
+<button id="musicButton" onclick="toggleMusic()">♫ Christmas Music</button>
+<div id="musicPlayer" style="display:none;"></div>
 
 <script>
-let playing = false;
+function openInvitation() {
+  showPage('invite');
+}
+
+function showPage(id) {
+  const pages = document.querySelectorAll('.page');
+
+  pages.forEach(function(page) {
+    page.style.display = 'none';
+  });
+
+  document.getElementById(id).style.display = 'flex';
+}
+
+function respond(answer) {
+  const message = document.getElementById('response');
+
+  if (answer === 'yes') {
+    message.textContent = "Yay! Can't wait to see you! ❤️";
+  } else {
+    message.textContent = "We'll miss you! Merry Christmas ❤️";
+  }
+}
+
+let playerOpen = false;
 
 function toggleMusic() {
   const player = document.getElementById('musicPlayer');
   const button = document.getElementById('musicButton');
 
-  if (!playing) {
+  if (!playerOpen) {
     player.style.display = 'block';
-    player.innerHTML = `
-      <iframe
-        width="100%"
-        height="80"
-        src="https://www.youtube.com/embed/7BjcG2j3JO0?autoplay=1"
-        title="Christmas song"
-        allow="autoplay; encrypted-media"
-        allowfullscreen>
-      </iframe>`;
+
+    player.innerHTML =
+      '<iframe src="https://www.youtube-nocookie.com/embed/7BjcG2j3JO0?playsinline=1" ' +
+      'title="Christmas music" allow="encrypted-media; picture-in-picture" ' +
+      'allowfullscreen></iframe>';
 
     button.textContent = '♫ Close Music';
-    playing = true;
+    playerOpen = true;
   } else {
     player.innerHTML = '';
     player.style.display = 'none';
-    button.textContent = '♫ Play Christmas Song';
-    playing = false;
+    button.textContent = '♫ Christmas Music';
+    playerOpen = false;
   }
 }
 </script>
